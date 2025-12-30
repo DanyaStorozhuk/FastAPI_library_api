@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    /* ===== BASE ===== */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        color: #2c3e50;
+    }
+
+    h2 {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    /* ===== LIST ===== */
+    ul {
+        list-style: none;
+        padding: 0;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    li {
+        margin-bottom: 15px;
+    }
+
+    /* ===== CARD ===== */
+    .book-item {
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 15px 20px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        transition: 0.3s ease;
+    }
+
+    .book-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+    .book-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .book-info strong {
+        font-size: 1.1em;
+        margin-bottom: 4px;
+    }
+
+    /* ===== FORM / BUTTON ===== */
+    form {
+        margin: 0;
+    }
+
+    input[type="submit"] {
+        background-color: #1abc9c;
+        border: none;
+        color: #ffffff;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #16a085;
+    }
+
+    .delete-form input {
+        background-color: transparent;
+        border: 1px solid #c0392b;
+        color: #c0392b;
+    }
+
+    .delete-form input:hover {
+        background-color: #c0392b;
+        color: white;
+    }
+</style>
+
+<h2>Список книг</h2>
+
+<ul>
+    {% for book in books %}
+        <li>
+            <div class="book-item">
+                <div class="book-info">
+                    <strong>{{ book.title }}</strong>
+                    <span>Сторінок: {{ book.pages }}</span>
+                    <span>Автор: {{ book.parent.name }}</span>
+                </div>
+
+                <form class="delete-form"
+                      method="post"
+                      action="/delete_book/{{ book.author_id }}/{{ book.title }}">
+                    <input type="submit" value="Видалити">
+                </form>
+            </div>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

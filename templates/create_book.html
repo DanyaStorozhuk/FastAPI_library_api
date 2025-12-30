@@ -1,0 +1,101 @@
+{% block content %}
+
+<style>
+    /* ===== BASE ===== */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        color: #2c3e50;
+    }
+
+    h2 {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    /* ===== FORM CARD ===== */
+    .form-card {
+        max-width: 520px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        border-radius: 14px;
+        padding: 25px 30px;
+
+        box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+        transition: 0.3s ease;
+    }
+
+    .form-card:hover {
+        box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+
+    /* ===== FORM ELEMENTS ===== */
+    .form-group {
+        margin-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        margin-bottom: 6px;
+        font-weight: bold;
+    }
+
+    input[type="text"] {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+        transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+        outline: none;
+        border-color: #1abc9c;
+        box-shadow: 0 0 0 2px rgba(26, 188, 156, 0.2);
+    }
+
+    /* ===== BUTTON ===== */
+    button {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        background-color: #1abc9c;
+        color: #ffffff;
+        font-size: 1em;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #16a085;
+    }
+</style>
+
+<h2>Додати нову книгу для автора {{ author_id }}</h2>
+
+<div class="form-card">
+    <form method="post" action="/authors/{{ author_id }}/books/">
+        <div class="form-group">
+            <label for="title">Назва книги</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+
+        <div class="form-group">
+            <label for="pages">Кількість сторінок</label>
+            <input type="text" id="pages" name="pages" required>
+        </div>
+
+        <button type="submit">Створити</button>
+    </form>
+</div>
+{% endblock %}
